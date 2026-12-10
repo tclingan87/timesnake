@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timesnake</title>
+<meta name="claude:search" content="Timesnake is a co-op board game for one to six players: race a growing time-eating snake through five eras of history, from the Stone Age to Modern Times. Roll dice, move across a grid, place walls and answer multiple-choice history questions to reach each era's portal. Clean, modern look like a daily puzzle app, with era-coloured boards and a drawn snake.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;800&family=Zilla+Slab:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="app">
+
+  <section id="home" class="screen">
+    <div class="home-inner">
+      <svg id="home-art" class="home-art" viewBox="0 0 600 240" role="img" aria-label="A green snake winding through five eras of history"></svg>
+      <h1 class="wordmark">Timesnake</h1>
+      <p class="tagline">Your time machine set a monster loose. Race it through history and get back to the present before it eats everything.</p>
+      <div class="home-btns">
+        <button id="b-continue" class="btn primary" hidden>Continue game</button>
+        <button id="b-solo" class="btn primary">Play solo</button>
+        <button id="b-party" class="btn">Pass &amp; play</button>
+        <button id="b-rules" class="btn link">How to play</button>
+      </div>
+      <p class="fine">Co-op · 1 to 6 players · about 20 minutes</p>
+    </div>
+  </section>
+
+  <section id="setup" class="screen" hidden>
+    <header class="bar">
+      <button id="b-back" class="icon-btn" aria-label="Back">
+        <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <span class="bar-title">Timesnake</span>
+      <span class="icon-btn" aria-hidden="true"></span>
+    </header>
+    <div class="setup-inner">
+      <h2 id="setup-title">Choose your traveler</h2>
+      <p id="setup-sub" class="sub">Each traveler has one skill, usable once per era.</p>
+      <div id="chars" class="chars"></div>
+      <div id="team-names" class="team-names"></div>
+      <button id="b-start" class="btn primary wide" disabled>Start</button>
+    </div>
+  </section>
+
+  <section id="game" class="screen" hidden>
+    <header class="bar">
+      <button id="b-menu" class="icon-btn" aria-label="Menu">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <span class="bar-title">Timesnake</span>
+      <button id="b-help" class="icon-btn" aria-label="How to play">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17.2v.1"/></svg>
+      </button>
+    </header>
+    <nav id="eras" class="eras" aria-label="Eras"></nav>
+    <div class="layout">
+      <div class="board-col">
+        <div class="boardwrap"><svg id="board" role="img" aria-label="Game board"></svg></div>
+      </div>
+      <aside class="panel">
+        <div class="meter">
+          <div class="meter-top"><span>Timesnake length</span><b id="len"></b></div>
+          <div id="lencells" class="lencells"></div>
+        </div>
+        <div class="turnrow">
+          <div id="who" class="who"></div>
+          <div id="dice" class="dice"></div>
+        </div>
+        <p id="snake-note" class="snake-note"></p>
+        <p id="event" class="event"></p>
+        <p id="prompt" class="prompt"></p>
+        <div id="actions" class="actions"></div>
+        <div id="team" class="team"></div>
+      </aside>
+    </div>
+  </section>
+
+  <div id="modal" class="modal" hidden>
+    <div id="sheet" class="sheet" role="dialog" aria-modal="true"></div>
+  </div>
+</main>
+<script src="js/questions.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
